@@ -140,6 +140,12 @@ Our application includes the possibility to share screen on iOS.
 Several steps are needed to add this feature on your application : 
 Here is [the documentation](Docs/add_screenSharing_on_iOS.md) to help you in this task.
 
+### Background Effects (Blur & Background Image)
+
+Our application supports background blur and background image replacement on Android, and background blur via the iOS Portrait Effect on iOS.
+
+Here is [the documentation](Docs/add_background_effects.md) to help you add these features to your application.
+
 ### Which node version was used for tutorial testings
 
 NodeJs version 20.5.1 . (Check [NVM](https://github.com/nvm-sh/nvm) if you need to have several nodeJs version)
@@ -149,11 +155,3 @@ NodeJs version 20.5.1 . (Check [NVM](https://github.com/nvm-sh/nvm) if you need 
 
 A native module AppLifecycleModule is added in our application to manage the case where the user kill the application using swipe.
 This module detect the onHostDestroy event to stop the screenSharing extension and unpublish stream.
-
----
-
-## Background Effects (Blur & Background Image)
-
-Our application supports background blur and background image replacement on Android, and background blur via the iOS Portrait Effect on iOS.
-
-Here is [the documentation](Docs/add_background_effects.md) to help you add these features to your application.
