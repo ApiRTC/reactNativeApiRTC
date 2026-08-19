@@ -6,6 +6,8 @@ class ReactNativeApiRTC_RPK extends NativeEventEmitter {
 
     this.sendBroadcastNeedToBeStopped =
       Platform.OS === 'ios' ? nativeModule.sendBroadcastNeedToBeStopped : null;
+    this.showVideoEffectsUI =
+      Platform.OS === 'ios' ? nativeModule.showVideoEffectsUI : null;
   }
 }
 

@@ -614,14 +614,34 @@ export default class ReactNativeApiRTC extends React.Component {
       this.stopScreenSharingProcess();
     } else {
       //Start screen sharing
+
+/*
+      Using Media Constraints on getDisplayMedia (Android Only)
+      It is possible to use mediaConstraints on getDisplayMedia to restricts the user to capturing the default display using the custom boolean parameter createConfigForDefaultDisplay.
+      A resolution scale can also be applied using resolutionScale parameter. Value is a number between 0 and 1.
+
+      This configuration in only available for android, so will you have to add the 'android' key in constraints.
+
+        const displayMediaStreamConstraints = {
+          android: {
+            createConfigForDefaultDisplay: true,
+            resolutionScale: 0.5,
+          },
+        };
+*/
+
+      const displayMediaStreamConstraints = {
+        video: true,
+        audio: false,
+        android: {
+          //createConfigForDefaultDisplay: true,
+          //resolutionScale: 0.5,
+        },
+      };
+
       if (Platform.OS === 'ios') {
         const reactTag = findNodeHandle(this.screenCaptureView.current);
         NativeModules.ScreenCapturePickerViewManager.show(reactTag);
-
-        const displayMediaStreamConstraints = {
-          video: true,
-          audio: false,
-        };
 
         //Add listener for screen sharing event coming from the extension
         ReactNativeApiRTC_RPK.addListener('onScreenShare', event => {
@@ -642,7 +662,7 @@ export default class ReactNativeApiRTC extends React.Component {
           }
         });
 
-        apiRTC.Stream.createScreensharingStream(displayMediaStreamConstraints)
+        apiRTC.Stream.createDisplayMediaStream(displayMediaStreamConstraints)
           .then(localScreenShare => {
             this.screenSharingIsStarted = true;
             this.localScreen = localScreenShare;
@@ -659,11 +679,7 @@ export default class ReactNativeApiRTC extends React.Component {
           });
       } else {
         //Android : create screen sharing stream
-        const displayMediaStreamConstraints = {
-          video: true,
-          audio: false,
-        };
-        apiRTC.Stream.createScreensharingStream(displayMediaStreamConstraints)
+        apiRTC.Stream.createDisplayMediaStream(displayMediaStreamConstraints)
           .then(localScreenShare => {
             this.screenSharingIsStarted = true;
             this.localScreen = localScreenShare;
@@ -699,7 +715,7 @@ export default class ReactNativeApiRTC extends React.Component {
               });
           })
           .catch(err => {
-            console.error('Error on createScreensharingStream :', err);
+            console.error('Error on createDisplayMediaStream :', err);
           });
       }
     }
@@ -1089,6 +1105,15 @@ export default class ReactNativeApiRTC extends React.Component {
               </TouchableOpacity>
             )}
           </View>
+          {Platform.OS === 'ios' && (
+            <TouchableOpacity
+              style={styles.renderButtonComponent}
+              onPress={() => ReactNativeApiRTC_RPK.showVideoEffectsUI()}>
+              <View style={styles.svgButton}>
+                <Blur_on />
+              </View>
+            </TouchableOpacity>
+          )}
           {displayScreenShare(ctx)}
           <TouchableOpacity
             style={styles.renderButtonComponent}
