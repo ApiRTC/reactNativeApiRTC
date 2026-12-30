@@ -44,5 +44,10 @@
   },
   "engines": {
     "node": ">=16"
+  },
+  "overrides": {
+    "@react-native-community/cli-platform-ios": {
+      "fast-xml-parser": "^5.12.1"
+    }
   }
 }
